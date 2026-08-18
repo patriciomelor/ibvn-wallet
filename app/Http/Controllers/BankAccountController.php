@@ -96,3 +96,4 @@ class BankAccountController extends Controller
             abort(403, 'No tienes permiso para realizar esta acción.');
         }
     }
+}
