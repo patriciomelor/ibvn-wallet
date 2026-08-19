@@ -23,7 +23,9 @@ Route::prefix('Wallet')->group(function () {
         Route::patch('/cuentas/{bankAccount:slug}', [\App\Http\Controllers\BankAccountController::class, 'update'])->name('wallet.update');
         Route::delete('/cuentas/{bankAccount:slug}', [\App\Http\Controllers\BankAccountController::class, 'destroy'])->name('wallet.destroy');
     });
-
+    Route::middleware(['auth', 'admin'])->group(function () {
+        Route::resource('usuarios', \App\Http\Controllers\UserController::class)->names('users');
+    });
     require __DIR__.'/auth.php';
 
     // Public route to view account via QR

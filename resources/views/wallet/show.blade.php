@@ -24,7 +24,10 @@
                 <div class="inline-block p-4 rounded-3xl bg-neu-bg dark:bg-neu-dark shadow-neumorph-inner dark:shadow-neumorph-inner-dark mb-4">
                     <!-- QR Code -->
                     <div class="bg-white p-2 rounded-xl">
-                        {!! SimpleSoftwareIO\QrCode\Facades\QrCode::size(150)->margin(0)->generate(url()->current()) !!}
+                        @php
+                            $qrCodeSvg = SimpleSoftwareIO\QrCode\Facades\QrCode::size(150)->margin(0)->generate(url()->current());
+                        @endphp
+                        <img src="data:image/svg+xml;base64,{{ base64_encode($qrCodeSvg) }}" alt="QR Code" class="w-[150px] h-[150px]">
                     </div>
                 </div>
                 <h1 class="text-2xl font-bold text-gray-800 dark:text-gray-100">{{ $bankAccount->name }}</h1>
