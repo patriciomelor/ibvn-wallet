@@ -18,7 +18,7 @@
     </head>
     <body class="font-sans antialiased min-h-screen bg-neu-bg dark:bg-neu-dark flex items-center justify-center p-4 selection:bg-blue-500 selection:text-white transition-colors duration-300">
         
-        <div class="w-full max-w-md p-8 rounded-[2rem] bg-neu-bg dark:bg-neu-dark shadow-neumorph dark:shadow-neumorph-dark" x-data="wallet()">
+        <div id="wallet-card" class="w-full max-w-md p-8 rounded-[2rem] bg-neu-bg dark:bg-neu-dark shadow-neumorph dark:shadow-neumorph-dark" x-data="wallet()">
             
             <div class="text-center mb-8">
                 <div class="inline-block p-4 rounded-3xl bg-neu-bg dark:bg-neu-dark shadow-neumorph-inner dark:shadow-neumorph-inner-dark mb-4">
@@ -77,15 +77,27 @@
                 @endif
             </div>
 
-            <div class="mt-10 text-center">
+            <div class="mt-8 text-center space-y-4 print:hidden">
                 <button @click="copyAll()" class="w-full py-4 rounded-2xl bg-neu-bg dark:bg-neu-dark shadow-neumorph dark:shadow-neumorph-dark text-blue-600 dark:text-blue-400 font-bold hover:shadow-neumorph-inner dark:hover:shadow-neumorph-inner-dark transition-all duration-300 flex items-center justify-center space-x-2">
                     <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"></path></svg>
                     <span x-text="copiedAll ? '¡Datos Copiados!' : 'Copiar Todos los Datos'"></span>
                 </button>
+
+                <div class="grid grid-cols-2 gap-4">
+                    <button onclick="window.print()" class="py-3 rounded-2xl bg-neu-bg dark:bg-neu-dark shadow-neumorph dark:shadow-neumorph-dark text-gray-700 dark:text-gray-300 font-bold hover:shadow-neumorph-inner dark:hover:shadow-neumorph-inner-dark transition-all duration-300 flex items-center justify-center">
+                        <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z"></path></svg>
+                        Imprimir
+                    </button>
+                    <button @click="downloadImage()" class="py-3 rounded-2xl bg-neu-bg dark:bg-neu-dark shadow-neumorph dark:shadow-neumorph-dark text-gray-700 dark:text-gray-300 font-bold hover:shadow-neumorph-inner dark:hover:shadow-neumorph-inner-dark transition-all duration-300 flex items-center justify-center">
+                        <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"></path></svg>
+                        Descargar
+                    </button>
+                </div>
             </div>
             
         </div>
 
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
         <script>
             document.addEventListener('alpine:init', () => {
                 Alpine.data('wallet', () => ({
@@ -119,6 +131,25 @@
                         navigator.clipboard.writeText(textToCopy).then(() => {
                             this.copiedAll = true;
                             setTimeout(() => { this.copiedAll = false; }, 2000);
+                        });
+                    },
+
+                    downloadImage() {
+                        const card = document.getElementById('wallet-card');
+                        // Hide buttons temporarily
+                        const buttons = card.querySelector('.print\\:hidden');
+                        buttons.style.display = 'none';
+                        
+                        html2canvas(card, {
+                            backgroundColor: document.documentElement.classList.contains('dark') ? '#1e1e1e' : '#e0e0e0',
+                            scale: 2,
+                            useCORS: true
+                        }).then(canvas => {
+                            buttons.style.display = 'block';
+                            const link = document.createElement('a');
+                            link.download = `QR-{{ Str::slug($bankAccount->name) }}.png`;
+                            link.href = canvas.toDataURL('image/png');
+                            link.click();
                         });
                     }
                 }))

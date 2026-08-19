@@ -4,7 +4,7 @@
             <h2 class="font-bold text-3xl text-gray-800 dark:text-gray-100 leading-tight mb-4 sm:mb-0">
                 {{ __('Mis Cuentas Bancarias') }}
             </h2>
-            @if(auth()->user()->isAdmin())
+            @if(auth()->check() && auth()->user()->isAdmin())
                 <a href="{{ route('wallet.create') }}" class="inline-flex items-center justify-center px-6 py-3 rounded-2xl bg-neu-bg dark:bg-neu-dark shadow-neumorph dark:shadow-neumorph-dark text-blue-600 dark:text-blue-400 font-extrabold text-lg hover:shadow-neumorph-inner dark:hover:shadow-neumorph-inner-dark transition-all duration-300">
                     <svg class="w-6 h-6 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"></path></svg>
                     Añadir Cuenta
@@ -62,7 +62,7 @@
                                 QR
                             </a>
                             
-                            @if(auth()->user()->isAdmin())
+                            @if(auth()->check() && auth()->user()->isAdmin())
                                 <a href="{{ route('wallet.edit', $account->slug) }}" class="col-span-2 mt-2 flex items-center justify-center px-4 py-3 rounded-xl shadow-neumorph-inner dark:shadow-neumorph-inner-dark text-gray-500 hover:text-gray-800 dark:hover:text-gray-200 font-semibold transition-all duration-300">
                                     <svg class="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.572L16.732 3.732z"></path></svg>
                                     Editar Cuenta
@@ -77,7 +77,7 @@
                         </div>
                         <h3 class="text-2xl font-bold text-gray-700 dark:text-gray-300 mb-2">Sin Cuentas Registradas</h3>
                         <p class="text-gray-500 dark:text-gray-500 max-w-md">Comienza agregando las cuentas bancarias de la iglesia para generar los códigos QR de transferencia.</p>
-                        @if(auth()->user()->isAdmin())
+                        @if(auth()->check() && auth()->user()->isAdmin())
                             <a href="{{ route('wallet.create') }}" class="mt-8 px-8 py-3 rounded-full bg-neu-bg dark:bg-neu-dark shadow-neumorph dark:shadow-neumorph-dark text-blue-600 dark:text-blue-400 font-bold hover:shadow-neumorph-inner dark:hover:shadow-neumorph-inner-dark transition-all duration-300">
                                 Añadir tu primera cuenta
                             </a>

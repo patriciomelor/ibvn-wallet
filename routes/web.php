@@ -7,6 +7,8 @@ Route::prefix('Wallet')->group(function () {
     Route::get('/', function () {
         return redirect()->route('wallet.index');
     });
+    Route::get('/cuentas', [\App\Http\Controllers\BankAccountController::class, 'index'])->name('wallet.index');
+
 
 
 
@@ -15,7 +17,6 @@ Route::prefix('Wallet')->group(function () {
         Route::patch('/profile', [ProfileController::class, 'update'])->name('profile.update');
         Route::delete('/profile', [ProfileController::class, 'destroy'])->name('profile.destroy');
 
-        Route::get('/cuentas', [\App\Http\Controllers\BankAccountController::class, 'index'])->name('wallet.index');
         Route::get('/cuentas/create', [\App\Http\Controllers\BankAccountController::class, 'create'])->name('wallet.create');
         Route::post('/cuentas', [\App\Http\Controllers\BankAccountController::class, 'store'])->name('wallet.store');
         Route::get('/cuentas/{bankAccount:slug}/edit', [\App\Http\Controllers\BankAccountController::class, 'edit'])->name('wallet.edit');
